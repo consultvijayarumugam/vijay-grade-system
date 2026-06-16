@@ -1,0 +1,59 @@
+def get_grade(mark):
+    """Convert a numeric mark to a letter grade."""
+    if mark >= 90:
+        return 'A'
+    elif mark >= 80:
+        return 'B'
+    elif mark >= 70:
+        return 'C'
+    elif mark >= 60:
+        return 'D'
+    else:
+        return 'E'
+
+
+def main():
+    print("=" * 35)
+    print("   Student Grade System")
+    print("=" * 35)
+
+    while True:
+        user_input = input("\nEnter your mark (0-100): ").strip()
+
+        # Check if input is empty
+        if not user_input:
+            print("Error: No input provided. Please enter a number.")
+            continue
+
+        # Try to convert input to a number
+        try:
+            mark = float(user_input)
+        except ValueError:
+            print(f"Error: '{user_input}' is not a valid number. Please enter a number between 0 and 100.")
+            continue
+
+        # Check if the number is within valid range
+        if mark < 0:
+            print("Error: Mark cannot be below 0. Please enter a number between 0 and 100.")
+            continue
+        elif mark > 100:
+            print("Error: Mark cannot be above 100. Please enter a number between 0 and 100.")
+            continue
+
+        # Convert to int if it's a whole number (cleaner display)
+        display_mark = int(mark) if mark == int(mark) else mark
+
+        grade = get_grade(mark)
+        print(f"\nMark: {display_mark} -> Grade: {grade}")
+        print("-" * 35)
+
+        # Ask if they want to check another mark
+        again = input("Check another mark? (yes/no): ").strip().lower()
+        if again not in ('yes', 'y'):
+            print("\nGoodbye!")
+            break
+
+
+if __name__ == "__main__":
+    main()
+
